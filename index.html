@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6fb">
+  <meta name="description" content="Um painel para acompanhar a meta do casal de juntar R$ 6.000 em 2027.">
+  <title>Nosso Cofrinho · Meta 2027</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Nosso Cofrinho, início">
+        <span class="brand-mark" data-icon="heart"></span>
+        <span>Nosso<span class="brand-accent">Cofrinho</span></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="button button-share" id="share" type="button" hidden><span data-icon="share"></span> Compartilhar</button>
+        <button class="button button-secondary" id="signout" type="button" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+  <noscript><p class="wrap load-error">Ative o JavaScript para abrir o Nosso Cofrinho.</p></noscript>
+  <main class="wrap access" id="access" aria-labelledby="access-heading" hidden>
+    <section class="card access-card">
+      <div class="icon-box lavender" data-icon="heart"></div>
+      <h1 id="access-heading">Entrar no cofrinho</h1>
+      <p>Acessem a meta de R$ 6.000 em 2027 com suas próprias contas.</p>
+      <form id="login-form" method="post">
+        <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" role="alert" hidden></p>
+        <button class="button button-violet" type="submit">Entrar</button>
+      </form>
+      <p class="form-error" id="access-error" role="alert" hidden></p>
+    </section>
+  </main>
+  <main class="wrap main" id="site-content" hidden>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-shape" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="year"><span data-icon="calendar"></span> META 2027</div>
+        <h1 id="hero-title">Nosso cofrinho<span>.</span></h1>
+        <p>R$ 6.000 até 31 de dezembro de 2027.</p>
+        <button class="button button-primary" id="add" type="button" disabled><span data-icon="plus"></span> Registrar aporte</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="./cofrinho.png" width="640" height="640" alt=""></div>
+    </section>
+    <p id="load-error" class="load-error" role="alert" hidden>Não foi possível carregar o cofrinho. <button id="retry" type="button" class="text-button">Tentar novamente</button></p>
+    <p class="data-mode" id="data-mode"></p>
+    <section class="stats" aria-label="Resumo da meta">
+      <article class="card stat"><div class="icon-box lavender" data-icon="wallet"></div><div><h2>Total guardado</h2><strong id="total">—</strong></div></article>
+      <article class="card stat"><div class="icon-box peach" data-icon="target"></div><div><h2>Falta guardar</h2><strong id="remaining">—</strong></div></article>
+      <article class="card stat stat-progress"><div class="icon-box mint" data-icon="trend"></div><div><h2>Progresso da meta</h2><strong id="percent">—</strong></div><div class="progress" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" id="progress"><span></span></div></article>
+    </section>
+    <div class="middle">
+      <section class="card monthly" aria-labelledby="month-heading">
+        <div class="card-head"><div><h2 id="month-heading">Mês a mês</h2><p>Meta mensal de R$ 500 para o casal.</p></div><div class="chart-legend"><i></i> Aportes</div></div>
+        <div class="chart" id="chart" aria-label="Aportes por mês em 2027"></div>
+        <div class="chart-detail" id="month-detail" aria-live="polite"><span data-icon="calendar"></span><span>Selecione um mês para ver os detalhes.</span></div>
+      </section>
+      <section class="card people" aria-labelledby="people-heading">
+        <div class="card-head"><div><h2 id="people-heading">Em dupla</h2><p>O que cada um guardou em 2027.</p></div><button type="button" class="icon-button" id="edit-names" aria-label="Editar nomes" title="Editar nomes" data-icon="edit" disabled></button></div>
+        <div id="people-list" class="people-list"></div>
+        <div class="split"><span class="split-icon" data-icon="heart"></span><p><strong>R$ 250 por pessoa</strong><br>Se dividirem a meta mensal igualmente.</p></div>
+      </section>
+    </div>
+    <section class="card history" aria-labelledby="history-heading">
+      <div class="card-head"><div><h2 id="history-heading">Histórico de aportes</h2><p>O registro de tudo que vocês guardaram em 2027.</p></div><label class="filter"><span class="sr-only">Filtrar por mês</span><select id="filter"><option value="">Todos os meses</option></select></label></div>
+      <div id="history-list" aria-live="polite" class="history-list"></div>
+    </section>
+    <footer>NossoCofrinho <span>·</span> 2027</footer>
+  </main>
+  <dialog id="entry-dialog" aria-labelledby="entry-heading">
+    <div class="dialog-head"><h2 id="entry-heading">Registrar aporte</h2><button type="button" class="icon-button close" aria-label="Fechar" data-icon="close"></button></div>
+    <form id="entry-form">
+      <label>Valor do aporte<div class="money-input"><span>R$</span><input name="amount" inputmode="decimal" placeholder="0,00" required maxlength="14" autofocus></div></label>
+      <label>Quem guardou?<select name="person" id="person-select" required></select></label>
+      <label>Data do aporte<input name="date" type="date" min="2027-01-01" max="2027-12-31" required></label>
+      <label>Observação <small>(opcional)</small><input name="note" type="text" placeholder="Ex.: dinheiro do mês" maxlength="100"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-secondary close">Cancelar</button><button type="submit" class="button button-violet">Salvar aporte</button></div>
+    </form>
+  </dialog>
+  <dialog id="names-dialog" aria-labelledby="names-heading">
+    <div class="dialog-head"><h2 id="names-heading">Editar nomes</h2><button type="button" class="icon-button close" aria-label="Fechar" data-icon="close"></button></div>
+    <form id="names-form">
+      <label>Primeira pessoa<input name="first" required maxlength="30" autofocus></label>
+      <label>Segunda pessoa<input name="second" required maxlength="30"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-secondary close">Cancelar</button><button type="submit" class="button button-violet">Salvar nomes</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-heading">
+    <div class="dialog-head"><h2 id="delete-heading">Excluir aporte?</h2><button type="button" class="icon-button close" aria-label="Fechar" data-icon="close"></button></div>
+    <p id="delete-description"></p>
+    <form id="delete-form">
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-secondary close" autofocus>Cancelar</button><button type="submit" class="button button-danger">Excluir aporte</button></div>
+    </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <div class="dialog-head"><h2 id="share-heading">Compartilhar o cofrinho</h2><button type="button" class="icon-button close" aria-label="Fechar" data-icon="close"></button></div>
+    <p id="share-description"></p>
+    <label class="share-label">Link do site<input type="url" id="share-url" readonly></label>
+    <div class="dialog-actions"><button type="button" id="copy-link" class="button button-violet">Copiar link</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
